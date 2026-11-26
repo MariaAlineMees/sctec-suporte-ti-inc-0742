@@ -1,0 +1,14 @@
+# EVIDÊNCIA 1 — Console/Rede do Navegador (Coletada pelo N1 às 09h14)
+# Status: [SIMULADO] — Dados 100% sintéticos e sanitizados (R7 / R8)
+# Hipóteses vinculadas: H1 (descartada: falha local) e H2 (descartada: queda geral)
+
+POST https://finanweb.empresa-exemplo.local/api/v1/fechamento/exportar-pdf
+Status: 504 Gateway Timeout
+Tempo decorrido: 30012 ms
+X-Request-Id: req-742a9c
+Payload (sanitizado): { "competencia": "2026-10", "setor": "FIN", "formato": "PDF" }
+
+# Verificações adicionais N1 (mesma estação e estação de outro analista):
+GET https://finanweb.empresa-exemplo.local/api/v1/auth/me          -> 200 OK (145 ms)
+GET https://finanweb.empresa-exemplo.local/api/v1/movimentacoes    -> 200 OK (310 ms)
+Reprodução em aba anônima e navegador alternativo (Edge): HTTP 504 repetido após ~30s.

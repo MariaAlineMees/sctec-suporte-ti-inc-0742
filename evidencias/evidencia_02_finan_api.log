@@ -1,0 +1,8 @@
+# EVIDÊNCIA 2 — Log da Aplicação finan-api v3.2.1 / v3.2.2 (Preservado pelo N2 às 09h28)
+# Status: [SIMULADO] — Dados 100% sintéticos e sanitizados (R7 / R8)
+# Hipótese vinculada: H3 (confirmada: regressão pós-deploy v3.2.1) e sustentação do Contorno
+
+[2026-11-18 09:12:04] INFO  [finan-api v3.2.1] req=req-742a9c user=fin_analista01 action=export_pdf period=30d rows=18400
+[2026-11-18 09:12:34] ERROR [finan-api v3.2.1] req=req-742a9c Upstream timeout after 30000ms waiting DB query (status=504)
+[2026-11-18 09:31:10] INFO  [finan-api v3.2.1] req=req-742b14 user=fin_analista01 action=export_pdf period=7d rows=420 duration=2140ms status=200
+[2026-11-18 19:20:08] INFO  [finan-api v3.2.2] req=req-742f01 user=qa_validacao action=export_pdf period=30d rows=18400 duration=1810ms status=200

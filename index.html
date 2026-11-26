@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCTEC Suporte de TI [T1] — Projeto Avaliativo Integrador | INC-0742</title>
+  <style>
+    :root {
+      --sctec-green: #78a832;
+      --sctec-green-bright: #8ab448;
+      --sctec-green-dark: #4d7218;
+      --sctec-green-light: #ecf7d8;
+      --sctec-green-soft: #f5fae9;
+      --sctec-red: #c93e36;
+      --sctec-dark: #141923;
+      --sctec-navy: #222732;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --amber-border: #fcd34d;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --red-border: #fca5a5;
+      --blue-bg: #dbeafe;
+      --blue-text: #1e40af;
+      --blue-border: #93c5fd;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --green-border: #86efac;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Institutional Brand Navbar (Padrão SCTEC) */
+    .brand-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 24px;
+    }
+
+    .brand-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--slate-200);
+    }
+
+    .brand-course {
+      line-height: 1.2;
+    }
+
+    .brand-course strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--sctec-navy);
+      font-weight: 700;
+    }
+
+    .brand-course span {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--sctec-green);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--sctec-green-dark);
+    }
+
+    .btn-outline-dark {
+      background: var(--slate-50);
+      color: var(--sctec-navy);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--slate-100);
+      border-color: var(--slate-500);
+    }
+
+    /* Hero Topbar (Identidade Visual SCTEC Escura com brilho verde/vermelho) */
+    .topbar {
+      background:
+        radial-gradient(circle at 12% 85%, rgba(138, 180, 72, 0.28), transparent 45%),
+        radial-gradient(circle at 92% 90%, rgba(201, 62, 54, 0.22), transparent 40%),
+        linear-gradient(135deg, #0b0f14 0%, #161d27 55%, #11161f 100%);
+      color: var(--white);
+      padding: 26px 24px 22px;
+      border-bottom: 3px solid var(--sctec-green-bright);
+    }
+
+    .topbar-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .topbar-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner-box {
+        display: none;
+      }
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(138, 180, 72, 0.16);
+      border: 1px solid rgba(138, 180, 72, 0.42);
+      color: #d9f99d;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sctec-red);
+      display: inline-block;
+    }
+
+    .topbar h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      color: var(--white);
+    }
+
+    .topbar-sub {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-banner-box {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      background: #050709;
+    }
+
+    .hero-banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Meta strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 2px;
+    }
+
+    .meta-item strong {
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    /* Navigation Tabs (Sem corte horizontal no desktop) */
+    .tabs-wrapper {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tabs-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 0 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--sctec-green-dark);
+      background: var(--slate-50);
+    }
+
+    .tab-btn.active {
+      color: var(--sctec-navy);
+      border-bottom-color: var(--sctec-green);
+      background: var(--sctec-green-soft);
+    }
+
+    .tab-badge {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sctec-red);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    body.show-all .tab-panel {
+      display: block;
+      margin-bottom: 36px;
+    }
+
+    .panel-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--slate-200);
+    }
+
+    .panel-banner h2 {
+      font-size: 1.32rem;
+      color: var(--sctec-navy);
+    }
+
+    .panel-banner p {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sctec-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--sctec-green-light);
+      color: var(--sctec-green-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    /* Badges & Callouts */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-green { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .pill-red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .pill-slate { background: var(--slate-100); color: var(--slate-700); border-color: var(--slate-200); }
+
+    .callout {
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      margin: 12px 0;
+      border-left: 4px solid var(--sctec-green);
+      background: var(--sctec-green-soft);
+      color: var(--slate-800);
+    }
+
+    .callout-amber {
+      border-left-color: #d97706;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .callout-blue {
+      border-left-color: #2563eb;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--sctec-navy);
+      color: var(--white);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--slate-50);
+    }
+
+    .matrix-highlight {
+      background: var(--amber-bg) !important;
+      color: var(--amber-text);
+      font-weight: 700;
+      border: 2px solid #d97706;
+    }
+
+    /* Lists */
+    ul.clean-list, ol.clean-list {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    code {
+      background: var(--slate-100);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.86em;
+      color: var(--sctec-navy);
+    }
+
+    /* Code / Log blocks */
+    .log-box {
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border: 1px solid var(--slate-700);
+      white-space: pre-wrap;
+    }
+
+    .log-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .log-err { color: #f87171; font-weight: 700; }
+    .log-warn { color: #fbbf24; font-weight: 700; }
+    .log-ok { color: #4ade80; font-weight: 700; }
+    .log-meta { color: #93c5fd; }
+
+    /* Subcards for N1/N2/N3 and Communications */
+    .subcard {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+
+    .subcard h4 {
+      font-size: 0.93rem;
+      color: var(--sctec-navy);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .msg-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--sctec-green);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .msg-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+
+    .msg-body {
+      font-size: 0.92rem;
+      color: var(--slate-700);
+      white-space: pre-line;
+    }
+
+    .copy-btn {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--sctec-green-light);
+      color: var(--sctec-green-dark);
+      border-color: var(--sctec-green);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: var(--white);
+        padding-bottom: 0;
+      }
+      .tabs-wrapper, .header-actions, .copy-btn {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-after: auto;
+        margin-bottom: 24px;
+      }
+      .card, .msg-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .topbar {
+        background: #141923 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      th {
+        background: #222732 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .log-box {
+        background: #0f172a !important;
+        color: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* Comparative Phase Bars (Slide 82 visual) */
+    .bar-group {
+      margin-bottom: 14px;
+    }
+
+    .bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.87rem;
+      color: var(--slate-800);
+    }
+
+    .bar-val-err {
+      color: var(--sctec-red);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .bar-val-ok {
+      color: var(--sctec-green-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bar-fill-err {
+      background: linear-gradient(90deg, #b91c1c, var(--sctec-red));
+    }
+
+    .bar-fill-mid {
+      background: linear-gradient(90deg, #4d7218, #65a30d);
+    }
+
+    .bar-fill-ok {
+      background: linear-gradient(90deg, #65a30d, var(--sctec-green-bright));
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Barra Institucional SCTEC -->
+  <div class="brand-bar">
+    <div class="brand-bar-inner">
+      <div class="brand-left">
+        <img class="brand-logo-img" src="data:image/png;base64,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" alt="Logo SCTEC">
+        <div class="brand-divider"></div>
+        <div class="brand-course">
+          <strong>Suporte de TI</strong>
+          <span>Turma T1 · Projeto Avaliativo Integrador</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline-dark" id="toggleAllBtn">Expandir todas as abas</button>
+        <button type="button" class="btn btn-primary" id="printBtn">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Hero com Identidade Visual SCTEC -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-grid">
+        <div>
+          <span class="course-tag"><span class="tag-dot"></span> SCTEC Aperfeiçoar — Suporte de TI [T1] · Entregável 1</span>
+          <h1>INC-0742 — Erro HTTP 504 na Exportação de Fechamento Mensal (FinanWeb v3.2.1)</h1>
+          <p class="topbar-sub">Atendimento completo N1 → N2 → N3 estruturado nas 6 abas oficiais do projeto, com evidências sintéticas sanitizadas, KB-118 e síntese de apresentação.</p>
+        </div>
+        <div class="hero-banner-box">
+          <img src="data:image/jpeg;base64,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" alt="SCTEC — Preparando pessoas para o agora">
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span>Autoria / Modalidade</span>
+          <strong>Maria Aline Mees (Individual)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Ticket / Tipo</span>
+          <strong>INC-0742 · Incidente</strong>
+        </div>
+        <div class="meta-item">
+          <span>Serviço / Ambiente</span>
+          <strong>FinanWeb v3.2.1 · Produção</strong>
+        </div>
+        <div class="meta-item">
+          <span>Prioridade (Matriz)</span>
+          <strong>P2 — Alto (Médio × Alta)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Status Final</span>
+          <strong>Encerrado (Validado)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 6 Abas Oficiais da Seção 4 -->
+  <nav class="tabs-wrapper" aria-label="Abas do Artefato">
+    <div class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="documentacao">
+        Documentação do projeto
+      </button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="atendimento">
+        Atendimento <span class="tab-badge">Obrigatória</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="evidencias">
+        Evidências
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="comunicacao">
+        Comunicação
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="solucao">
+        Solução e conhecimento
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="relatorio">
+        Relatório e apresentação
+      </button>
+    </div>
+  </nav>
+
+  <main>
+<section id="tab-documentacao" class="tab-panel" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Documentação do Projeto — Contexto, Regras e Leitura Orientada</h2>
+          <p>Análise prévia do pacote do serviço antes da abertura do chamado (Itens 2.1, 2.2 e 5.1 — Requisito R1).</p>
+        </div>
+        <span class="pill pill-green">R1 Atendido</span>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Registro de Leitura Orientada (Item 5.1)</h3>
+          <span class="pill pill-slate">Informação vs. Lacunas</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Informação Confirmada</th>
+                <th>Efeito Prático no Atendimento</th>
+                <th>Dúvida / Lacuna Pendente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Serviço crítico</strong></td>
+                <td><code>FinanWeb v3.2.1</code> (módulo de Fechamento Mensal em PDF), usado por 12 analistas do Financeiro.</td>
+                <td>Define o impacto como <strong>Médio</strong> (um setor afetado; demais módulos ativos).</td>
+                <td>Volume médio de exportações simultâneas no último dia de fechamento.</td>
+              </tr>
+              <tr>
+                <td><strong>Limite de acesso do N1</strong></td>
+                <td>Permissão restrita à triagem, testes de navegador/conta, coleta de ID no console e consulta à KB.</td>
+                <td>Evita ação indevida (N1 não reinicia servidores nem acessa banco de dados).</td>
+                <td>Disponibilidade de painel de <em>health check</em> somente leitura para o N1.</td>
+              </tr>
+              <tr>
+                <td><strong>Prazo e janela</strong></td>
+                <td>Fechamento contábil vence hoje; referência didática de SLA P2 (1ª resposta 30 min / resolução 8h).</td>
+                <td>Orienta a urgência como <strong>Alta</strong> e prioriza contorno rápido.</td>
+                <td>Quem é o aprovador substituto da janela de mudança emergencial.</td>
+              </tr>
+              <tr>
+                <td><strong>Procedimento de contorno</strong></td>
+                <td>POP permite exportação fatiada por 7 dias; <em>rollback</em> da <code>v3.2.1</code> bloqueado por regra fiscal.</td>
+                <td>Restaura a operação do Financeiro em minutos sem violar conformidade fiscal.</td>
+                <td>Limite máximo de linhas suportado pelo gerador de PDF antes do timeout de 30s.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Leitura do Contexto do Serviço (Item 2.1)</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:170px;">Tema</th>
+                <th>O que foi verificado no pacote do serviço</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Serviço</strong></td>
+                <td>Portal financeiro web <code>FinanWeb</code>; público: 12 analistas do Financeiro; fluxo principal: consulta de lançamentos e exportação de fechamento mensal em PDF.</td>
+              </tr>
+              <tr>
+                <td><strong>Ambiente</strong></td>
+                <td>Produção em versão <code>v3.2.1</code> (implantada na noite anterior às 22h00); front-end web, API REST <code>finan-api</code> com gateway timeout de 30s e banco PostgreSQL.</td>
+              </tr>
+              <tr>
+                <td><strong>Operação</strong></td>
+                <td>Canal oficial: Portal de Service Desk; filas N1 (Service Desk), N2 (Aplicações) e N3 (Engenharia/DBA); ciclo de vida padronizado de <em>Novo</em> a <em>Encerrado</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Prazos</strong></td>
+                <td>Matriz de priorização Impacto × Urgência (P1 a P4); para P2 — Alto, referência didática de 30 min de primeira resposta e 8h de resolução.</td>
+              </tr>
+              <tr>
+                <td><strong>Alçada</strong></td>
+                <td>N1 (triagem/isolamento/KB), N2 (logs em modo leitura e contorno autorizado), N3 (código, banco de dados e mudanças aprovadas com reversão).</td>
+              </tr>
+              <tr>
+                <td><strong>Escalonamento</strong></td>
+                <td>Gatilho N1→N2: falha comprovadamente no serviço após descarte local; gatilho N2→N3: necessidade de alteração de código/banco ou impedimento de rollback.</td>
+              </tr>
+              <tr>
+                <td><strong>Segurança</strong></td>
+                <td>Dados 100% sintéticos e sanitizados; proibição de senhas, tokens, CPFs, IPs reais ou dados reais de clientes/colaboradores nos anexos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Fatos Confirmados &amp; Pressupostos Explícitos (Item 2.2)</h3>
+            <span class="pill pill-green">Base verificada</span>
+          </div>
+          <ul class="clean-list">
+            <li>Deploy da versão <code>v3.2.1</code> realizado ontem às 22h00 com requisito fiscal obrigatório (impedindo rollback unilateral).</li>
+            <li>Falha atinge exclusivamente o botão de exportação de PDF mensal para todos os 12 analistas do setor.</li>
+            <li>Pressuposto explícito: a massa de dados da competência <code>2026-10</code> (18.400 lançamentos) representa um fechamento mensal padrão da organização fictícia.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Informações Ausentes Registradas como Pendentes (Item 2.2)</h3>
+            <span class="pill pill-amber">Não inventadas</span>
+          </div>
+          <ul class="clean-list">
+            <li>Quantidade média de exportações simultâneas disparadas no pico do fechamento contábil.</li>
+            <li>Nome do aprovador substituto autorizado para aprovar janelas emergenciais na ausência do gestor titular.</li>
+            <li>Limite máximo de registros suportados pelo serviço de renderização PDF antes de atingir o limite de 30s.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+<section id="tab-atendimento" class="tab-panel active" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Aba Atendimento — Registro Completo da Demanda</h2>
+          <p>Estruturada exatamente nos 15 campos obrigatórios do Template 5.2, respeitando os requisitos R1 a R8.</p>
+        </div>
+        <span class="pill pill-green">15 / 15 campos preenchidos</span>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Aviso de Honestidade Técnica (R7) e Segurança (R8):</strong> Este caso é 100% <strong>fictício e sanitizado</strong> para fins avaliativos. Nenhum teste, comando ou mudança foi executado em ambiente real de produção; logs, métricas e interações são <strong>simulados</strong> e a mudança definitiva é <strong>proposta</strong> em formato de laboratório didático. Não há dados pessoais reais, credenciais, IPs reais ou tokens.
+      </div>
+
+      <!-- Campo 1 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">01</span> Caso Escolhido / Justificativa da Escolha / Contexto do Serviço</h3>
+          <span class="pill pill-slate">Item 5.2</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Caso escolhido:</strong> Incidente de tempo limite excedido (<code>HTTP 504 Gateway Timeout</code>) na exportação do relatório de Fechamento Mensal em PDF no portal corporativo <strong>FinanWeb v3.2.1</strong>, iniciado na manhã seguinte a uma implantação noturna.</li>
+          <li><strong>Justificativa da escolha:</strong> Cenário de aplicação web com API e banco de dados PostgreSQL que exige investigação estruturada, isolamento de variáveis, leitura crítica de logs sintéticos, diferenciação rigorosa entre contorno operacional e correção definitiva, além de escalonamento legítimo entre N1, N2 e N3.</li>
+          <li><strong>Contexto do serviço:</strong> O <code>FinanWeb</code> é o sistema web interno utilizado pelos 12 analistas do setor Financeiro para lançamentos e emissão do PDF de fechamento contábil mensal. A versão <code>v3.2.1</code> entrou em produção na noite anterior (às 22h00) incorporando uma nova tag fiscal obrigatória proveniente da tabela de auditoria — motivo pelo qual um <em>rollback</em> simples não pode ser aplicado sem autorização fiscal.</li>
+        </ul>
+      </article>
+
+      <!-- Campo 2 e 3 -->
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">02</span> Ticket e Solicitante Fictício</h3>
+            <span class="pill pill-blue">Sanitizado (R8)</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Ticket:</strong> <code>INC-0742</code></li>
+            <li><strong>Data / Hora de abertura:</strong> 18/11/2026 às 09h05</li>
+            <li><strong>Canal de entrada:</strong> Portal de Service Desk</li>
+            <li><strong>Solicitante (fictício):</strong> Carla Mendes — Analista Financeira</li>
+            <li><strong>E-mail (sintético):</strong> <code>carla.mendes@empresa-exemplo.local</code></li>
+            <li><strong>Setor:</strong> Financeiro (12 usuários no setor)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">03</span> Sintoma e Comportamento Esperado</h3>
+            <span class="pill pill-red">HTTP 504</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Sintoma observado:</strong> Desde às 09h00, ao clicar em <em>"Exportar Fechamento Mensal (PDF)"</em> para a competência <code>2026-10</code>, a tela carrega por 30 segundos e exibe: <em>"Tempo limite excedido ao gerar relatório (HTTP 504)"</em>. Afeta todos os 12 analistas do setor. Login e telas de consulta funcionam normalmente.</li>
+            <li><strong>Comportamento esperado:</strong> O relatório mensal completo em PDF deve ser processado e disponibilizado para download em até 5 segundos, sem falhas.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Campo 4 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">04</span> Classificação / Impacto / Urgência / Prioridade</h3>
+          <span class="pill pill-amber">P2 — Alto</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <ul class="clean-list">
+              <li><strong>Tipo de demanda:</strong> Incidente (interrupção não planejada de funcionalidade já existente em produção).</li>
+              <li><strong>Categoria:</strong> Aplicação / Financeiro / Exportação de Relatórios.</li>
+              <li><strong>Impacto: Médio</strong> — paralisa a entrega principal de um setor inteiro (12 analistas), mas não afeta toda a organização nem os demais módulos do FinanWeb.</li>
+              <li><strong>Urgência: Alta</strong> — o fechamento contábil mensal possui prazo legal no mesmo dia.</li>
+              <li><strong>Prioridade resultante: P2 — Alto</strong> (Impacto Médio × Urgência Alta). Referência didática de SLA: 1ª resposta em até 30 minutos e resolução em até 8 horas.</li>
+            </ul>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Impacto \ Urgência</th>
+                  <th>Alta</th>
+                  <th>Média</th>
+                  <th>Baixa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Alto</strong></td>
+                  <td>P1 — Crítico</td>
+                  <td>P2 — Alto</td>
+                  <td>P3 — Médio</td>
+                </tr>
+                <tr>
+                  <td><strong>Médio</strong></td>
+                  <td class="matrix-highlight">P2 — Alto (INC-0742)</td>
+                  <td>P3 — Médio</td>
+                  <td>P4 — Baixo</td>
+                </tr>
+                <tr>
+                  <td><strong>Baixo</strong></td>
+                  <td>P3 — Médio</td>
+                  <td>P4 — Baixo</td>
+                  <td>P4 — Baixo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Campo 5 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">05</span> Limites de Autorização (Alçada — R3)</h3>
+          <span class="pill pill-green">Alçada Respeitada</span>
+        </div>
+        <div class="grid-3">
+          <div class="subcard">
+            <h4>N1 — Service Desk <span class="pill pill-blue">Triagem</span></h4>
+            <p><strong>Permitido:</strong> Acolher usuário, validar escopo, testar navegador/estação com permissão, coletar <code>X-Request-Id</code> no console, consultar KB e realizar handoff.</p>
+            <p style="margin-top:6px;"><strong>Proibido:</strong> Reiniciar servidores, acessar banco de dados ou alterar configurações em produção.</p>
+          </div>
+          <div class="subcard">
+            <h4>N2 — Aplicações <span class="pill pill-amber">Contenção</span></h4>
+            <p><strong>Permitido:</strong> Preservar e ler logs de aplicação/banco (somente leitura), validar e orientar contorno previsto em POP e escalar ao N3.</p>
+            <p style="margin-top:6px;"><strong>Proibido:</strong> Alterar código-fonte, criar objetos no banco em produção ou executar <em>rollback</em> sem autorização fiscal.</p>
+          </div>
+          <div class="subcard">
+            <h4>N3 — Engenharia / DBA <span class="pill pill-green">Causa Raiz</span></h4>
+            <p><strong>Permitido:</strong> Inspecionar código e plano SQL, reproduzir em homologação e aplicar mudança definitiva em janela aprovada com plano de reversão.</p>
+            <p style="margin-top:6px;"><strong>Proibido:</strong> Aplicar mudanças em produção sem aprovação formal, teste em homologação e plano de reversão.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Campo 6 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">06</span> Linha do Tempo do Atendimento</h3>
+          <span class="pill pill-slate">Horários ilustrativos (não representam SLA real)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:110px;">Horário</th>
+                <th style="width:80px;">Nível</th>
+                <th>Ação Realizada</th>
+                <th>Resultado / Registro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>09h05</strong></td>
+                <td><span class="pill pill-blue">N1</span></td>
+                <td>Acolhimento do relato, abertura do ticket <code>INC-0742</code> e qualificação de escopo e prazo.</td>
+                <td>Confirmado impacto em 12 analistas durante fechamento contábil; classificado como <strong>P2 — Alto</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>09h10</strong></td>
+                <td><span class="pill pill-blue">N1</span></td>
+                <td>Envio da comunicação inicial à solicitante com número do chamado e previsão de retorno.</td>
+                <td>Usuária ciente da abertura e da próxima atualização até às 09h50.</td>
+              </tr>
+              <tr>
+                <td><strong>09h14</strong></td>
+                <td><span class="pill pill-blue">N1</span></td>
+                <td>Testes de isolamento (aba anônima, Edge, outra estação, acesso a outras telas) e coleta da Evidência 1.</td>
+                <td>Descartada falha local/rede; erro isolado no endpoint <code>/exportar-pdf</code> (<code>req-742a9c</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>09h20</strong></td>
+                <td><span class="pill pill-blue">N1</span></td>
+                <td><strong>Handoff N1 → N2</strong> completo, declarando explicitamente que nenhum servidor foi reiniciado.</td>
+                <td>N2 assume com contexto integral, sem retrabalho nem novas perguntas repetidas à usuária.</td>
+              </tr>
+              <tr>
+                <td><strong>09h28</strong></td>
+                <td><span class="pill pill-amber">N2</span></td>
+                <td>Preservação dos logs da API e do PostgreSQL antes de qualquer intervenção (Evidências 2 e 3).</td>
+                <td>Correlacionado <code>req-742a9c</code> com <em>timeout</em> de 30s e <em>Seq Scan</em> em <code>auditoria_log</code> (2,4M linhas).</td>
+              </tr>
+              <tr>
+                <td><strong>09h35</strong></td>
+                <td><span class="pill pill-amber">N2</span></td>
+                <td>Validação do contorno temporário em ambiente operacional: exportação fatiada por intervalos de 7 dias.</td>
+                <td>Exportação semanal (420 linhas) concluída em <code>2,14s</code> com status <code>200 OK</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>09h42</strong></td>
+                <td><span class="pill pill-amber">N2</span></td>
+                <td>Comunicação de atualização à usuária com orientação do contorno temporário e novo horário de retorno.</td>
+                <td>Setor Financeiro retoma o fechamento sem perder o prazo; chamado permanece aberto para correção definitiva.</td>
+              </tr>
+              <tr>
+                <td><strong>09h48</strong></td>
+                <td><span class="pill pill-amber">N2</span></td>
+                <td><strong>Handoff N2 → N3</strong> com logs preservados, justificativa de bloqueio do rollback e hipótese SQL.</td>
+                <td>Engenharia/DBA inicia reprodução em homologação.</td>
+              </tr>
+              <tr>
+                <td><strong>13h30</strong></td>
+                <td><span class="pill pill-green">N3</span></td>
+                <td>Reprodução em homologação confirma falta de índice em <code>auditoria_log(mov_id)</code>; abertura da mudança <code>CHG-310</code>.</td>
+                <td>Mudança aprovada para janela das 19h00 com plano de reversão documentado.</td>
+              </tr>
+              <tr>
+                <td><strong>19h00</strong></td>
+                <td><span class="pill pill-green">N3</span></td>
+                <td>Criação de índice <code>CONCURRENTLY</code> e publicação da versão <code>v3.2.2</code> em janela aprovada.</td>
+                <td>Teste técnico em produção gera relatório mensal completo em <code>1,8s</code>, sem alertas nos logs.</td>
+              </tr>
+              <tr>
+                <td><strong>D+1 08h30</strong></td>
+                <td><span class="pill pill-blue">N1/N2</span></td>
+                <td>Validação funcional com Carla Mendes, publicação do artigo <code>KB-118</code> e encerramento formal.</td>
+                <td>Usuária confirma geração mensal em &lt; 2s e integridade dos dados fiscais. Status: <strong>Encerrado</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Campo 7 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">07</span> Investigação N1 / Evidências e Hipóteses (R4)</h3>
+          <span class="pill pill-green">3 evidências vinculadas</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--slate-600);margin-bottom:10px;">Aplicada metodologia estruturada de <em>troubleshooting</em> (testando uma variável por vez). Os logs integrais e a análise crítica constam na aba <strong>Evidências</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hipótese</th>
+                <th>Teste Executado (Simulado)</th>
+                <th>Resultado</th>
+                <th>Evidência</th>
+                <th>Decisão</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H1 (N1):</strong> Cache corrompido ou problema local no navegador da usuária.</td>
+                <td>Reprodução em aba anônima, navegador Edge e estação de outro analista do Financeiro.</td>
+                <td>Erro <code>HTTP 504</code> reproduzido em 100% das tentativas após ~30s.</td>
+                <td><strong>Evidência 1</strong> (Console/Rede)</td>
+                <td><strong>Refutada.</strong> Falha não é local.</td>
+              </tr>
+              <tr>
+                <td><strong>H2 (N1):</strong> Instabilidade de rede interna ou queda geral do portal FinanWeb.</td>
+                <td>Acesso a outros sistemas corporativos e às telas de login e consulta do FinanWeb.</td>
+                <td>Rede estável; login e consultas respondem em <code>&lt; 400ms</code>.</td>
+                <td><strong>Evidência 1</strong> (Escopo isolado)</td>
+                <td><strong>Refutada.</strong> Isolado no endpoint <code>/exportar-pdf</code> → <strong>Escalar N2</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>H3 (N2):</strong> Regressão de performance na API/banco na <code>v3.2.1</code> sob volume mensal.</td>
+                <td>Cruzamento do <code>req-742a9c</code> nos logs da API e do PostgreSQL + teste de janela semanal (7 dias).</td>
+                <td>7 dias (420 linhas) conclui em <code>2,14s</code>; mês inteiro (18.400 linhas) estoura 30s por <em>Seq Scan</em> em 2,4M linhas.</td>
+                <td><strong>Evidências 2 e 3</strong> (Logs API e DB)</td>
+                <td><strong>Confirmada (Alta confiança).</strong> Contorno N2 + <strong>Escalar N3</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Campo 8 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">08</span> Decisão de Resolução ou Escalonamento</h3>
+          <span class="pill pill-amber">Escalonamento Justificado</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Por que não foi resolvido no N1:</strong> O N1 esgotou os testes dentro de sua alçada e comprovou que a falha é exclusiva do back-end/endpoint <code>/exportar-pdf</code> para todos os 12 usuários. O N1 não tem permissão para acessar logs de servidor nem consultar banco de dados.</li>
+          <li><strong>Por que escalou de N2 para N3:</strong> O N2 preservou as evidências e aplicou o contorno operacional autorizado (exportação semanal), porém não podia aplicar <em>rollback</em> (bloqueado por obrigação fiscal da <code>v3.2.1</code>) nem criar índice/alterar consulta em produção sem janela aprovada e validação de engenharia.</li>
+        </ul>
+      </article>
+
+      <!-- Campo 9 -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="field-num">09</span> Handoff N1 → N2 / Contorno N2 / Handoff N2 → N3</h3>
+          <span class="pill pill-slate">Item 5.5 completo</span>
+        </div>
+        <div class="grid-3">
+          <div class="subcard">
+            <h4>Handoff N1 → N2 (09h20)</h4>
+            <ul class="clean-list">
+              <li><strong>Resumo/Impacto:</strong> <code>INC-0742</code> (P2), 12 analistas sem exportar PDF mensal após deploy da <code>v3.2.1</code>.</li>
+              <li><strong>Evidências/Testes:</strong> Navegador, estação e rede descartados; anexada Evidência 1 (<code>req-742a9c</code>, <code>504</code> em 30s).</li>
+              <li><strong>O que NÃO foi feito:</strong> Nenhum serviço reiniciado ou acesso a banco (alçada N1).</li>
+              <li><strong>Suspeita / Confiança:</strong> Falha no endpoint pós-deploy (<strong>Média</strong>).</li>
+              <li><strong>Próximo passo e retorno:</strong> Ler logs pelo ID; retorno à usuária até <strong>09h50</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h4>Contorno Temporário N2 (09h35)</h4>
+            <ul class="clean-list">
+              <li><strong>Medida aplicada:</strong> Exportação fatiada por períodos semanais (7 dias) validada em <code>2,14s</code> (status <code>200</code>).</li>
+              <li><strong>Natureza (R5):</strong> Solução estritamente <strong>temporária</strong> para mitigar o impacto do fechamento contábil sem violar a regra fiscal da <code>v3.2.1</code>.</li>
+              <li><strong>Status após contorno:</strong> Chamado mantido <strong>aberto</strong> e escalado para correção definitiva no N3.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h4>Handoff N2 → N3 (09h48)</h4>
+            <ul class="clean-list">
+              <li><strong>Resumo/Impacto:</strong> Operação contornada via exportação semanal; exportação mensal segue em timeout.</li>
+              <li><strong>Evidências/Testes:</strong> Evidências 2 e 3 preservadas — <em>Seq Scan</em> em <code>auditoria_log</code> (2,4M linhas, <code>31,4s</code>).</li>
+              <li><strong>O que NÃO foi feito:</strong> Sem rollback (regra fiscal) e sem alteração DDL em produção (alçada N2).</li>
+              <li><strong>Suspeita / Confiança:</strong> Falta de índice em <code>auditoria_log(mov_id)</code> (<strong>Alta</strong>).</li>
+              <li><strong>Próximo passo e retorno:</strong> Homologar índice e agendar mudança; retorno até <strong>14h00</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Campo 10 e 11 -->
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">10</span> Causa Raiz e Grau de Confiança (R5)</h3>
+            <span class="pill pill-green">Confiança: Alta</span>
+          </div>
+          <p style="font-size:0.92rem;">A versão <code>v3.2.1</code> incluiu um <code>JOIN</code> entre <code>movimentacoes</code> e a tabela histórica <code>auditoria_log</code> (2,4 milhões de registros) sem índice na coluna de junção <code>mov_id</code>. Sob volume mensal (18.400 movimentações), o PostgreSQL executou varredura sequencial completa (<em>Seq Scan</em>) de <code>31,48s</code>, ultrapassando o limite de <code>30s</code> do gateway da API.</p>
+          <p style="font-size:0.88rem;color:var(--slate-600);margin-top:8px;"><strong>Justificativa do grau de confiança (Alto):</strong> Correlação direta do <code>X-Request-Id</code> nos logs da API e de <em>slow query</em>, reforçada pela reprodução em ambiente de homologação antes da mudança.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">11</span> Solução Definitiva ou Proposta (R5)</h3>
+            <span class="pill pill-blue">Mudança CHG-310</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Correção definitiva (proposta/simulada):</strong> Criação do índice <code>idx_auditoria_log_mov_id</code> com a cláusula <code>CONCURRENTLY</code> (evitando bloqueio de escritas) + ajuste da consulta na release <code>v3.2.2</code>.</li>
+            <li><strong>Governança da mudança:</strong> Executada em janela aprovada (19h00, fora do horário comercial) após testes funcionais e de volume em homologação.</li>
+            <li><strong>Plano de reversão:</strong> Remoção do índice via <code>DROP INDEX CONCURRENTLY idx_auditoria_log_mov_id</code> e restauração do binário anterior da API caso surjam erros ou degradação de memória/CPU.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Campo 12 e 13 -->
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">12</span> Validação Técnica e do Usuário</h3>
+            <span class="pill pill-green">Validado</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Validação técnica (N3 — 19h20):</strong> Simulação de exportação da competência completa <code>2026-10</code> em produção respondeu com status <code>200 OK</code> em <code>1,8s</code>, com uso de <em>Index Scan</em> e zero erros nos logs da API.</li>
+            <li><strong>Validação do usuário (D+1 08h30):</strong> A solicitante Carla Mendes executou a exportação mensal completa em sua estação, confirmou o download em menos de 2 segundos, validou a presença da nova tag fiscal no PDF e autorizou o encerramento do <code>INC-0742</code>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">13</span> Comunicações (Resumo — R6)</h3>
+            <span class="pill pill-blue">4 mensagens + handoffs</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>09h10 — Abertura (N1 → Usuária):</strong> Registro do <code>INC-0742</code>, reconhecimento do impacto no fechamento e retorno às 09h50.</li>
+            <li><strong>09h20 — Transferência (N1 → N2):</strong> Handoff técnico com testes, Evidência 1 e limite de alçada.</li>
+            <li><strong>09h42 — Atualização com Contorno (N2 → Usuária):</strong> Orientação da exportação semanal temporária e aviso de continuidade no N3 (retorno às 14h00).</li>
+            <li><strong>D+1 08h45 — Encerramento (N1/N2 → Usuária):</strong> Confirmação da correção definitiva e fechamento formal. <em>(Textos completos na aba Comunicação.)</em></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Campo 14 e 15 -->
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">14</span> Lições Aprendidas e Artigo (KB)</h3>
+            <span class="pill pill-green">KB-118 publicada</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Lições aprendidas:</strong> (1) Preservar logs antes de qualquer intervenção garante diagnóstico preciso; (2) oferecer contorno validado protege o prazo do negócio sem quebrar governança; (3) toda nova consulta com <code>JOIN</code> deve passar por revisão de plano de execução (<code>EXPLAIN ANALYZE</code>) com massa de dados equivalente à produção.</li>
+            <li><strong>Artigo reutilizável criado:</strong> <code>KB-118 — FinanWeb: Erro HTTP 504 ao exportar Fechamento Mensal em PDF</code> (conteúdo completo na aba Solução e conhecimento).</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="field-num">15</span> Pendências e Riscos Residuais</h3>
+            <span class="pill pill-amber">Acompanhamento</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Pendências documentais (lacunas do item 5.1):</strong> Formalizar o aprovador substituto para janelas emergenciais e mapear o volume médio de exportações simultâneas em dias de fechamento.</li>
+            <li><strong>Riscos residuais:</strong> O crescimento contínuo da tabela <code>auditoria_log</code> pode degradar outras rotinas caso não seja implementada uma política periódica de particionamento/arquivamento anual e testes de carga automatizados na esteira de homologação.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 3: EVIDÊNCIAS (R4, R7, R8, ITEM 5.4)                  -->
+    <!-- ========================================================= -->
+    <section id="tab-evidencias" class="tab-panel" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Evidências — Investigação Técnica, Comparativo por Fase e Limites da Inferência</h2>
+          <p>Três evidências sintéticas sanitizadas vinculadas às hipóteses H1, H2 e H3, comparativo visual de desempenho e rigor analítico (R4, R7 e R8).</p>
+        </div>
+        <span class="pill pill-green">3 Evidências Sanitizadas</span>
+      </div>
+
+      <!-- Comparativo Visual por Fase (inspirado no slide 82) -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Comparativo Visual por Fase (Latência Sintética — Competência 2026-10)</h3>
+          <span class="pill pill-slate">Dados simulados em laboratório (R7)</span>
+        </div>
+        <p style="font-size:0.89rem;color:var(--slate-600);margin-bottom:14px;">Comparação do tempo de resposta do endpoint <code>POST /api/v1/fechamento/exportar-pdf</code> nas três etapas do atendimento:</p>
+
+        <div class="bar-group">
+          <div class="bar-meta">
+            <strong>Antes do contorno — FinanWeb v3.2.1 (Mês completo · 18.400 linhas)</strong>
+            <span class="bar-val-err">30.012 ms (Timeout HTTP 504 · 100% erro)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fill-err" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-meta">
+            <strong>Após o contorno N2 — FinanWeb v3.2.1 (Recorte semanal 7d · 420 linhas)</strong>
+            <span class="bar-val-ok">2.140 ms (HTTP 200 OK · 0% erro)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fill-mid" style="width: 7.2%;"></div>
+          </div>
+        </div>
+
+        <div class="bar-group" style="margin-bottom:4px;">
+          <div class="bar-meta">
+            <strong>Após a correção N3 — FinanWeb v3.2.2 + CHG-310 (Mês completo · 18.400 linhas)</strong>
+            <span class="bar-val-ok">1.810 ms (HTTP 200 OK · 0% erro · Index Scan)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fill-ok" style="width: 6.0%;"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Evidências Técnicas Sanitizadas (Vinculadas às Hipóteses H1, H2 e H3)</h3>
+          <span class="pill pill-blue">Sem dados reais (R8)</span>
+        </div>
+
+        <div class="log-label">
+          <span>Evidência 1 — Console/Rede do Navegador (Coletada pelo N1 às 09h14 · Vinculada a H1 e H2)</span>
+          <span class="pill pill-slate">Simulada</span>
+        </div>
+        <div class="log-box"><span class="log-meta">POST</span> https://finanweb.empresa-exemplo.local/api/v1/fechamento/exportar-pdf
+Status: <span class="log-err">504 Gateway Timeout</span> | Tempo decorrido: <span class="log-err">30012 ms</span>
+X-Request-Id: <span class="log-meta">req-742a9c</span>
+Payload (sanitizado): { "competencia": "2026-10", "setor": "FIN", "formato": "PDF" }
+Observação N1: Login (GET /auth/me -&gt; <span class="log-ok">200 OK, 145ms</span>) e Consultas (GET /movimentacoes -&gt; <span class="log-ok">200 OK, 310ms</span>) normais.</div>
+
+        <div class="log-label">
+          <span>Evidência 2 — Log da Aplicação finan-api v3.2.1 / v3.2.2 (Preservado pelo N2 às 09h28 · Vinculada a H3 e Contorno)</span>
+          <span class="pill pill-slate">Simulada</span>
+        </div>
+        <div class="log-box">[2026-11-18 09:12:04] INFO  [finan-api v3.2.1] req=<span class="log-meta">req-742a9c</span> user=fin_analista01 action=export_pdf period=30d rows=18400
+[2026-11-18 09:12:34] <span class="log-err">ERROR</span> [finan-api v3.2.1] req=<span class="log-meta">req-742a9c</span> Upstream timeout after <span class="log-err">30000ms</span> waiting DB query (status=504)
+[2026-11-18 09:31:10] INFO  [finan-api v3.2.1] req=<span class="log-meta">req-742b14</span> user=fin_analista01 action=export_pdf period=7d rows=420 duration=<span class="log-ok">2140ms</span> status=<span class="log-ok">200</span>
+[2026-11-18 19:20:08] INFO  [finan-api v3.2.2] req=<span class="log-meta">req-742f01</span> user=qa_validacao action=export_pdf period=30d rows=18400 duration=<span class="log-ok">1810ms</span> status=<span class="log-ok">200</span></div>
+
+        <div class="log-label">
+          <span>Evidência 3 — Log de Slow Query do PostgreSQL (Preservado pelo N2 / Analisado pelo N3 · Vinculada à Causa Raiz)</span>
+          <span class="pill pill-slate">Simulada</span>
+        </div>
+        <div class="log-box">[2026-11-18 09:12:34] <span class="log-warn">WARN</span>  [postgres] duration: <span class="log-err">31482.55 ms</span>  statement:
+  SELECT m.id, m.valor, m.data_lanc, a.audit_tag
+  FROM movimentacoes m
+  JOIN auditoria_log a ON a.mov_id = m.id
+  WHERE m.competencia = '2026-10';
+-- Plano de execução (EXPLAIN): <span class="log-warn">Seq Scan on auditoria_log</span> (rows=2.400.000, sem índice em mov_id)
+-- Após CHG-310 (v3.2.2): <span class="log-ok">Index Scan using idx_auditoria_log_mov_id</span> (duration: <span class="log-ok">412.30 ms</span>)</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Limites da Inferência e Resposta às 6 Perguntas Críticas (Item 5.4)</h3>
+          <span class="pill pill-amber">Rigor Analítico</span>
+        </div>
+        <div class="callout callout-blue">
+          <strong>Princípio de Rigor Analítico:</strong> <em>"Ausência de erros em amostra pequena não prova ausência de falhas; correlação não demonstra sozinha a causa raiz."</em> Conforme o guia, Python é opcional — neste caso utilizou-se leitura estruturada de logs sanitizados (navegador, API e PostgreSQL), por ser a evidência mais direta para comprovar o <em>Seq Scan</em>.
+        </div>
+        <ul class="clean-list">
+          <li><strong>1. Escopo (o que a evidência mede e o que não mede):</strong> Os logs medem latência de resposta do endpoint <code>/exportar-pdf</code> e tempo da query SQL; <em>não</em> medem isoladamente I/O de disco, rede externa, memória RAM do servidor nem comportamento de outros endpoints sob pico simultâneo.</li>
+          <li><strong>2. Causa (sintoma vs. causa raiz / saturação vs. gargalo):</strong> O erro <code>HTTP 504</code> (estouro de 30s no gateway) é apenas o <em>efeito/sintoma</em> — assim como saturação de pool difere de vazamento de conexão, aqui um timeout de gateway não significa queda do banco. A causa raiz comprovada em homologação é o <em>Seq Scan</em> pela ausência de índice em <code>auditoria_log(mov_id)</code>.</li>
+          <li><strong>3. Provas (contorno vs. correção):</strong> O contorno semanal é sustentado pelo log <code>req-742b14</code> (<code>2.140 ms</code>, status <code>200</code>); a correção definitiva é sustentada pela alteração do plano de execução em homologação (de <em>Seq Scan</em> para <em>Index Scan</em> em <code>412,30 ms</code>) e pela validação pós-mudança <code>req-742f01</code> (<code>1.810 ms</code>).</li>
+          <li><strong>4. Amostra (comparabilidade entre fases):</strong> As fases <em>antes</em> (<code>v3.2.1</code>) e <em>pós-correção</em> (<code>v3.2.2</code>) são diretamente comparáveis (mesma competência <code>2026-10</code> com 18.400 linhas). Já o <em>contorno</em> opera sobre 420 linhas (7 dias) — serve para mitigar o impacto, não para provar correção definitiva.</li>
+          <li><strong>5. Escala (volume e tempo em produção):</strong> Em produção real, seria necessário monitorar pelo menos um ciclo integral de fechamento contábil (24h a 48h) com exportações simultâneas dos 12 analistas, observando latência p95, CPU, memória e bloqueios (<em>locks</em>) no PostgreSQL.</li>
+          <li><strong>6. Privacidade (dados a remover de um log real — R8):</strong> Nomes completos, e-mails corporativos reais, CPFs/CNPJs contidos em lançamentos, valores reais de balanço, tokens JWT (<code>Authorization: Bearer</code>), cookies de sessão e endereços IP internos/públicos.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Quadro de Honestidade Técnica (Requisito R7)</h3>
+          <span class="pill pill-green">Separação Explícita</span>
+        </div>
+        <div class="grid-3">
+          <div class="subcard">
+            <h4>Executado Realmente</h4>
+            <p>Leitura e estruturação do contexto, classificação pela matriz, definição de hipóteses, redação de handoffs e comunicações, criação do artigo KB-118, deste artefato HTML e do relatório PDF.</p>
+          </div>
+          <div class="subcard">
+            <h4>Simulado (Didático)</h4>
+            <p>Ambiente corporativo fictício, testes de navegador/estação, registros de log (Evidências 1, 2 e 3), horários ilustrativos da linha do tempo e validação com a solicitante fictícia Carla Mendes.</p>
+          </div>
+          <div class="subcard">
+            <h4>Proposto (Mudança)</h4>
+            <p>Mudança controlada <code>CHG-310</code> (criação de índice <code>CONCURRENTLY</code>, release <code>v3.2.2</code>, plano de reversão via <code>DROP INDEX CONCURRENTLY</code> e testes de carga na homologação).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+<section id="tab-comunicacao" class="tab-panel" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Comunicação — Mensagens ao Usuário e Handoffs Técnicos</h2>
+          <p>Mensagens adequadas a cada público, sem jargão desnecessário ao cliente e sempre com próximo passo e horário de retorno (Requisito R6 e Item 5.5).</p>
+        </div>
+        <span class="pill pill-green">R6 Atendido</span>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <div>
+            <strong>1. Mensagem de Abertura — N1 → Usuária</strong>
+            <span class="pill pill-blue" style="margin-left:6px;">09h10</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="msg-1">Copiar texto</button>
+        </div>
+        <div class="msg-body" id="msg-1">Assunto: Chamado INC-0742 Aberto — Erro ao exportar Fechamento Mensal (FinanWeb)
+
+Olá, Carla.
+
+Registramos o seu atendimento sob o número INC-0742 com Prioridade Alta, devido ao impacto no fechamento contábil do setor Financeiro hoje.
+
+Já confirmamos que o erro ao gerar o PDF do fechamento mensal afeta outros colegas do setor e estamos realizando os testes iniciais de diagnóstico para isolar a causa.
+
+Você receberá uma nova atualização até às 09h50. Caso apareça alguma nova mensagem na tela, basta responder a este chamado.
+
+Atenciosamente,
+Equipe de Service Desk (N1)</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <div>
+            <strong>2. Transferência / Handoff Técnico — N1 → N2 (Interno)</strong>
+            <span class="pill pill-amber" style="margin-left:6px;">09h20</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="msg-2">Copiar texto</button>
+        </div>
+        <div class="msg-body" id="msg-2">Handoff Interno — Chamado INC-0742 (P2 — Alto) | De: N1 Service Desk → Para: N2 Aplicações
+
+• Resumo e impacto: Desde 09h00 (após deploy da v3.2.1 ontem às 22h00), os 12 analistas do Financeiro recebem "HTTP 504 Gateway Timeout" após 30s ao exportar o Fechamento Mensal em PDF (competência 2026-10). Fechamento contábil vence hoje.
+• Evidências e testes realizados: Reproduzido em aba anônima, navegador Edge e outra estação (erro persiste). Rede interna, login (145ms) e consultas (310ms) funcionam normalmente. Anexada Evidência 1 (POST /api/v1/fechamento/exportar-pdf | Status 504 | 30012ms | X-Request-Id: req-742a9c).
+• Limites de alçada / o que NÃO foi feito: Nenhum servidor foi reiniciado e nenhum comando foi executado no banco de dados (fora da alçada N1).
+• Suspeita atual e confiança: Falha ou lentidão específica no endpoint /exportar-pdf introduzida na v3.2.1 (Confiança: Média).
+• Próximo passo sugerido: Preservar e analisar logs da API e do banco pelo req-742a9c e validar contorno operacional autorizado.
+• Retorno prometido ao usuário: Próxima atualização à Carla Mendes até às 09h50.</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <div>
+            <strong>3. Atualização com Contorno Temporário — N2 → Usuária</strong>
+            <span class="pill pill-blue" style="margin-left:6px;">09h42</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="msg-3">Copiar texto</button>
+        </div>
+        <div class="msg-body" id="msg-3">Assunto: Atualização INC-0742 — Alternativa temporária para o Fechamento Mensal
+
+Olá, Carla.
+
+Identificamos que o tempo limite ocorre apenas quando o sistema busca o mês inteiro de uma só vez após a atualização fiscal de ontem à noite.
+
+Como medida temporária para que o setor Financeiro não perca o prazo do fechamento de hoje, validamos que realizar a exportação dividida por períodos de 7 dias (semanal) gera o PDF normalmente em cerca de 2 segundos.
+
+Reforçamos que esta é uma solução temporária: o chamado INC-0742 continua aberto e já foi encaminhado para nossa equipe de Engenharia (N3) aplicar a correção definitiva.
+
+Nossa próxima atualização está prevista para às 14h00. Se tiver qualquer dificuldade com a exportação semanal, avise por aqui.
+
+Atenciosamente,
+Equipe de Suporte de Aplicações (N2)</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <div>
+            <strong>4. Transferência / Handoff Técnico — N2 → N3 (Interno)</strong>
+            <span class="pill pill-amber" style="margin-left:6px;">09h48</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="msg-4">Copiar texto</button>
+        </div>
+        <div class="msg-body" id="msg-4">Handoff Interno — Chamado INC-0742 (P2 — Alto) | De: N2 Aplicações → Para: N3 Engenharia / DBA
+
+• Resumo e impacto: Exportação mensal em PDF na v3.2.1 segue estourando 30s (HTTP 504) para 12 analistas. Operação contornada temporariamente via exportação semanal (2,14s).
+• Evidências e testes realizados: Logs preservados antes de intervenção (Evidências 2 e 3). Cruzamento do req-742a9c mostra timeout de 30s na API causado por query de 31,48s no PostgreSQL (Seq Scan na tabela auditoria_log com 2,4M linhas no JOIN com movimentacoes). Teste de 7 dias (420 linhas) retornou 200 OK em 2,14s.
+• Limites de alçada / o que NÃO foi feito: Não aplicamos rollback para v3.2.0 pois a v3.2.1 contém regra fiscal obrigatória; não criamos índices nem alteramos consultas em produção (fora da alçada N2).
+• Suspeita atual e confiança: Falta de índice em auditoria_log(mov_id) na nova junção da v3.2.1 (Confiança: Alta).
+• Próximo passo sugerido: Reproduzir em homologação, avaliar criação de índice CONCURRENTLY / otimização da query e agendar mudança em janela aprovada com plano de reversão.
+• Retorno prometido ao usuário: Próxima atualização à Carla Mendes até às 14h00.</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-head">
+          <div>
+            <strong>5. Mensagem de Encerramento e Validação — N1/N2 → Usuária</strong>
+            <span class="pill pill-green" style="margin-left:6px;">D+1 08h45</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="msg-5">Copiar texto</button>
+        </div>
+        <div class="msg-body" id="msg-5">Assunto: Chamado INC-0742 Encerrado — Exportação Mensal do FinanWeb normalizada
+
+Olá, Carla.
+
+A correção definitiva no banco de dados e na rotina de relatórios do FinanWeb foi aplicada com sucesso na janela programada de ontem à noite.
+
+Conforme você validou no teste realizado hoje às 08h30, a exportação do Fechamento Mensal completo (2026-10) voltou a ser gerada em menos de 2 segundos e com todas as informações fiscais corretas.
+
+Com a sua confirmação, estamos encerrando o chamado INC-0742. Caso identifique qualquer nova instabilidade, basta responder a este registro ou abrir um novo chamado no portal.
+
+Atenciosamente,
+Equipe de Suporte de TI</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 5: SOLUÇÃO E CONHECIMENTO (CONTORNO, CORREÇÃO, KB)    -->
+    <!-- ========================================================= -->
+    <section id="tab-solucao" class="tab-panel" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Solução e Conhecimento — Contorno, Correção Definitiva, Validação e KB-118</h2>
+          <p>Separação clara entre medida temporária e correção definitiva (R5), governança de mudança, validação e documentação reutilizável (KCS).</p>
+        </div>
+        <span class="pill pill-green">R5 e KCS Completos</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Contorno Temporário (N2 — 09h35)</h3>
+            <span class="pill pill-amber">Medida Paliativa</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Ação:</strong> Orientação validada em POP para exportar o Fechamento Mensal fatiado em períodos de 7 dias (420 linhas por lote).</li>
+            <li><strong>Resultado técnico:</strong> Conclusão em <code>2,14s</code> (<code>HTTP 200 OK</code>), devolvendo produtividade imediata ao Financeiro sem perder o prazo legal do dia.</li>
+            <li><strong>Por que não foi feito rollback:</strong> A versão <code>v3.2.1</code> inclui campo fiscal obrigatório; retornar à <code>v3.2.0</code> violaria conformidade legal.</li>
+            <li><strong>Regra de governança:</strong> Usuária avisada de que a medida é temporária e o ticket <code>INC-0742</code> mantido aberto com o N3.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Correção Definitiva Proposta (N3 — CHG-310)</h3>
+            <span class="pill pill-green">Causa Raiz Tratada</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Causa raiz (Confiança: Alta):</strong> Ausência de índice em <code>auditoria_log(mov_id)</code> no novo <code>JOIN</code> da <code>v3.2.1</code>, gerando <em>Seq Scan</em> de <code>31,48s</code> sobre 2,4M linhas.</li>
+            <li><strong>Mudança controlada:</strong> Criação do índice <code>idx_auditoria_log_mov_id</code> com <code>CONCURRENTLY</code> (sem travar escrita) + otimização da query na release <code>v3.2.2</code>.</li>
+            <li><strong>Janela aprovada:</strong> Execução programada para 19h00 (fora do horário comercial), após aprovação formal e reprodução bem-sucedida em homologação.</li>
+            <li><strong>Plano de reversão:</strong> <code>DROP INDEX CONCURRENTLY idx_auditoria_log_mov_id</code> e restauração do binário anterior caso haja anomalia de CPU/memória.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Validação Técnica (N3) e Confirmação Funcional do Usuário</h3>
+          <span class="pill pill-green">Encerramento Seguro</span>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h4>Validação Técnica — 19h20 (N3)</h4>
+            <p>Execução do relatório completo da competência <code>2026-10</code> (18.400 linhas) em produção simulada retornou <code>HTTP 200 OK</code> em <strong>1,81 segundos</strong>, com plano <em>Index Scan</em> (<code>412,30 ms</code> no banco) e zero erros nos logs da API.</p>
+          </div>
+          <div class="subcard">
+            <h4>Validação do Usuário — D+1 08h30 (Carla Mendes)</h4>
+            <p>A solicitante testou a exportação mensal completa diretamente na estação do Financeiro, confirmou o download em menos de 2 segundos, validou a presença da nova tag fiscal obrigatória e autorizou o encerramento do <code>INC-0742</code>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Artigo de Base de Conhecimento — KB-118 (Documentação Reutilizável)</h3>
+          <span class="pill pill-blue">KCS · Uso interno N1/N2</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--slate-600);margin-bottom:12px;"><strong>Título:</strong> FinanWeb — Erro HTTP 504 (Gateway Timeout) ao exportar Fechamento Mensal em PDF &nbsp;|&nbsp; <strong>Origem:</strong> INC-0742 &nbsp;|&nbsp; <strong>Atualização:</strong> 19/11/2026</p>
+        <ul class="clean-list">
+          <li><strong>Sintoma:</strong> Ao clicar em <em>Exportar Fechamento Mensal (PDF)</em> para uma competência completa, a interface carrega por 30 segundos e retorna <code>HTTP 504</code> para múltiplos usuários, enquanto login e consultas funcionam normalmente.</li>
+          <li><strong>Diagnóstico rápido (N1):</strong> Confirmar abrangência (mais de um usuário/estação), validar acesso às demais telas e coletar o cabeçalho <code>X-Request-Id</code> no console do navegador. <strong>Atenção:</strong> não reiniciar servidores no N1.</li>
+          <li><strong>Contorno autorizado (N2):</strong> Quando houver urgência de fechamento contábil e impedimento de rollback, orientar a exportação fatiada por intervalos de 7 dias (validado em ~2 segundos por lote) e manter o chamado aberto para o N3.</li>
+          <li><strong>Causa raiz histórica e resolução definitiva:</strong> Na versão <code>v3.2.1</code>, a falta de índice em <code>auditoria_log(mov_id)</code> provocava <em>Seq Scan</em> acima de 30s. Resolvido definitivamente via mudança <code>CHG-310</code> (criação de <code>idx_auditoria_log_mov_id CONCURRENTLY</code> + release <code>v3.2.2</code>).</li>
+          <li><strong>Critério de validação:</strong> Emissão do PDF mensal completo em tempo inferior a 5 segundos (<code>HTTP 200</code>), sem alertas de <em>slow query</em> no PostgreSQL e com confirmação funcional do solicitante.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Síntese da Atuação por Nível (Padrão Relatório INC-0418)</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nível</th>
+                <th>Competência Principal</th>
+                <th>Ação Executada</th>
+                <th>Resultado Obtido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-blue">N1</span></td>
+                <td>Escuta ativa, isolamento e registro</td>
+                <td>Qualificou escopo (12 usuários), descartou falha local/rede, coletou <code>req-742a9c</code> e fez handoff sem reiniciar servidores.</td>
+                <td>Contexto limpo e rastreável, sem retrabalho para o usuário.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-amber">N2</span></td>
+                <td>Preservação de logs e contenção</td>
+                <td>Preservou logs da API e do PostgreSQL, validou contorno de exportação semanal e escalou ao N3 respeitando regra fiscal.</td>
+                <td>Operação do Financeiro preservada dentro do prazo legal.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-green">N3</span></td>
+                <td>Análise de causa raiz e mudança segura</td>
+                <td>Confirmou <em>Seq Scan</em> em homologação, aplicou índice <code>CONCURRENTLY</code> e release <code>v3.2.2</code> em janela aprovada com reversão.</td>
+                <td>Exportação mensal restaurada em <code>1,81s</code> e validada pela usuária.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 6: RELATÓRIO E APRESENTAÇÃO (ITENS 5.6, 5.7 E RUBRICA)-->
+    <!-- ========================================================= -->
+    <section id="tab-relatorio" class="tab-panel" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Relatório e Apresentação — Síntese dos 14 Tópicos, Vídeo (5 min) e Rubrica</h2>
+          <p>Alinhamento completo com o modelo do Relatório Técnico em PDF (item 5.6), roteiro do vídeo narrado (item 5.7) e rubrica de 100 pontos (item 6).</p>
+        </div>
+        <span class="pill pill-green">100 pts · Checklist Completo</span>
+      </div>
+
+      <!-- Roteiro do Vídeo (Item 5.7) + Espaço para Link -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Apresentação Narrada — Roteiro Oficial de até 5 Minutos (Item 5.7)</h3>
+          <span class="pill pill-blue">Produção via NotebookLM</span>
+        </div>
+        <div class="callout">
+          <strong>Link do vídeo (Entregável 3 no AVA):</strong> <code>[Inserir link público/compartilhado do vídeo gerado no NotebookLM antes da submissão no AVA]</code> — Apresentação narrada sobre o material sanitizado, sem rosto obrigatório e sem exposição de dados reais (R8).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:125px;">Tempo</th>
+                <th style="width:240px;">Bloco Oficial (Item 5.7)</th>
+                <th>Pontos-chave cobertos no INC-0742</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>00:00 – 00:30</strong></td>
+                <td>Contexto e impacto do caso</td>
+                <td>Portal FinanWeb v3.2.1 após deploy fiscal noturno; 12 analistas do Financeiro sem conseguir exportar o PDF de fechamento mensal no dia do prazo legal.</td>
+              </tr>
+              <tr>
+                <td><strong>00:30 – 01:10</strong></td>
+                <td>Ticket e prioridade justificada</td>
+                <td>Abertura do <code>INC-0742</code> como Incidente; Impacto Médio (setor inteiro) × Urgência Alta (prazo contábil hoje) = Prioridade <strong>P2 — Alto</strong>; pressupostos e lacunas pendentes registrados.</td>
+              </tr>
+              <tr>
+                <td><strong>01:10 – 02:20</strong></td>
+                <td>Evidências, hipóteses e testes</td>
+                <td>Método estruturado (uma variável por vez): H1 (navegador/estação) e H2 (rede/portal) refutadas pelo N1; H3 confirmada pelo N2 via 3 evidências sanitizadas (HTTP 504 <code>req-742a9c</code>, log API 30s e Slow Query PostgreSQL com <em>Seq Scan</em> de 31,48s).</td>
+              </tr>
+              <tr>
+                <td><strong>02:20 – 03:20</strong></td>
+                <td>Decisão, handoff e contorno</td>
+                <td>Respeito rigoroso à alçada (N1 não reiniciou servidor; N2 não aplicou rollback por regra fiscal). Contorno validado (exportação semanal em 2,14s) + handoffs completos N1→N2 e N2→N3 com horário de retorno.</td>
+              </tr>
+              <tr>
+                <td><strong>03:20 – 04:20</strong></td>
+                <td>Solução, validação e comunicações</td>
+                <td>Causa raiz (alta confiança): falta de índice em <code>auditoria_log(mov_id)</code>. Mudança controlada <code>CHG-310</code> em janela aprovada com plano de reversão; validação técnica (1,81s) + validação da usuária Carla Mendes + 4 comunicações claras e empáticas.</td>
+              </tr>
+              <tr>
+                <td><strong>04:20 – 05:00</strong></td>
+                <td>Limitações, KB e aprendizado</td>
+                <td>Honestidade técnica (executado vs. simulado vs. proposto), limites da inferência, sanitização (R8), criação do artigo <code>KB-118</code> e lição aprendida sobre testes de carga e <code>EXPLAIN ANALYZE</code> em homologação.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Mapeamento dos 14 tópicos do Relatório Técnico (Item 5.6) -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Síntese dos 14 Tópicos do Relatório Técnico em PDF (Item 5.6)</h3>
+          <span class="pill pill-green">14 / 14 tópicos cobertos</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:55px;">#</th>
+                <th style="width:280px;">Tópico Obrigatório (Item 5.6)</th>
+                <th>Síntese no Projeto INC-0742</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>01</strong></td><td>Identificação do projeto e dos autores</td><td>SCTEC Aperfeiçoar — Suporte de TI [T1]; Autora: Maria Aline Mees (entrega individual); Ticket <code>INC-0742</code>.</td></tr>
+              <tr><td><strong>02</strong></td><td>Serviço, cenário e objetivo do atendimento</td><td>Portal <code>FinanWeb v3.2.1</code> (Fechamento Mensal em PDF); restaurar a exportação para 12 analistas sem ferir a regra fiscal.</td></tr>
+              <tr><td><strong>03</strong></td><td>Leitura da documentação e regras aplicáveis</td><td>Pacote lido integralmente (item 5.1); alçadas N1/N2/N3, pressupostos explícitos e 3 lacunas registradas como pendentes (R1).</td></tr>
+              <tr><td><strong>04</strong></td><td>Ticket: classificação, impacto, urgência e prioridade</td><td>Incidente / Aplicação Financeira; Impacto Médio × Urgência Alta = <strong>P2 — Alto</strong> (referência didática: 30 min / 8h) (R2).</td></tr>
+              <tr><td><strong>05</strong></td><td>Linha do tempo e comunicações</td><td>Cronologia completa de 09h05 a D+1 08h30 + 4 mensagens claras (abertura, transferência, atualização e encerramento) (R6).</td></tr>
+              <tr><td><strong>06</strong></td><td>Investigação: hipótese → teste → resultado → decisão</td><td>3 hipóteses sequenciais (H1 e H2 refutadas no N1; H3 confirmada no N2/N3) com grau de confiança Alto (R4).</td></tr>
+              <tr><td><strong>07</strong></td><td>Evidências e limitações</td><td>3 logs sintéticos sanitizados + comparativo por fase + limites da inferência (6 perguntas do item 5.4) + quadro R7.</td></tr>
+              <tr><td><strong>08</strong></td><td>Escalonamento, handoff e contorno</td><td>Handoffs N1→N2 e N2→N3 completos (item 5.5) + contorno semanal validado (2,14s) mantendo o ticket aberto (R3/R5).</td></tr>
+              <tr><td><strong>09</strong></td><td>Solução definitiva ou proposta fundamentada</td><td>Mudança controlada <code>CHG-310</code> (índice <code>CONCURRENTLY</code> + release <code>v3.2.2</code>) em janela aprovada com plano de reversão (R5).</td></tr>
+              <tr><td><strong>10</strong></td><td>Validação técnica e confirmação do usuário</td><td>Teste N3 em 1,81s (Index Scan) e confirmação funcional da solicitante Carla Mendes antes do encerramento.</td></tr>
+              <tr><td><strong>11</strong></td><td>Segurança e proteção de dados</td><td>100% dados sintéticos e sanitizados; política de remoção de PII, tokens, senhas e IPs em logs reais (R8).</td></tr>
+              <tr><td><strong>12</strong></td><td>Artigo de conhecimento (KB) ou POP</td><td>Artigo reutilizável <code>KB-118</code> publicado para triagem N1 e contorno N2 em futuras ocorrências (KCS).</td></tr>
+              <tr><td><strong>13</strong></td><td>Lições aprendidas e melhorias</td><td>Preservação prévia de evidências, proteção ao negócio via contorno, testes de volume e revisão <code>EXPLAIN ANALYZE</code> em homologação.</td></tr>
+              <tr><td><strong>14</strong></td><td>Referências e anexos</td><td>Referências ITIL 4, CompTIA, NIST SP 800-61, material MOD.UN.S01/S02 SCTEC e anexos do artefato HTML e logs sintéticos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Autoavaliação na Rubrica Oficial de 100 Pontos (Item 6) -->
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Conferência na Rubrica Oficial de Avaliação (100 Pontos — Item 6)</h3>
+          <span class="pill pill-green">8 / 8 Critérios no Nível Completo</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critério da Rubrica (Item 6)</th>
+                <th style="width:85px;">Pontos</th>
+                <th>Evidência de Cumprimento Completo (100%)</th>
+                <th style="width:105px;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Leitura da documentação e contexto</td>
+                <td><strong>10 pts</strong></td>
+                <td>Aba <em>Documentação</em>: tabela 5.1, análise 2.1, pressupostos explícitos e lacunas registradas como pendentes.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>2. Ticket e justificativa de prioridade</td>
+                <td><strong>15 pts</strong></td>
+                <td>Aba <em>Atendimento</em> (campos 02–04): registro completo e matriz Impacto Médio × Urgência Alta = P2.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>3. Investigação e diagnóstico</td>
+                <td><strong>20 pts</strong></td>
+                <td>Hipóteses H1–H3 testáveis (uma variável por vez), resultados registrados, decisões sustentadas e confiança Alta.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>4. Evidências e rastreabilidade</td>
+                <td><strong>15 pts</strong></td>
+                <td>Aba <em>Evidências</em>: 3 evidências identificadas, sanitizadas e vinculadas às hipóteses + comparativo por fase.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>5. Solução, contorno e escalonamento</td>
+                <td><strong>15 pts</strong></td>
+                <td>Alçada N1/N2/N3 respeitada, contorno separado da correção, handoffs completos e mudança <code>CHG-310</code> com reversão.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>6. Comunicação e experiência do usuário</td>
+                <td><strong>10 pts</strong></td>
+                <td>Aba <em>Comunicação</em>: abertura, atualização, handoffs e encerramento claros, empáticos e com horário de retorno.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>7. Segurança e conhecimento reutilizável</td>
+                <td><strong>10 pts</strong></td>
+                <td>Todo o material sanitizado (sem dados reais/credenciais) + artigo <code>KB-118</code> completo e reutilizável.</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+              <tr>
+                <td>8. Relatório (14 tópicos) e vídeo (5 min)</td>
+                <td><strong>5 pts</strong></td>
+                <td>Relatório técnico em PDF nos 14 tópicos do item 5.6 + roteiro pronto para vídeo narrado de até 5 min (item 5.7).</td>
+                <td><span class="pill pill-green">Completo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Projeto Avaliativo Integrador — SCTEC Aperfeiçoar Suporte de TI [T1] · Autora: Maria Aline Mees (Individual) · Dados fictícios e sanitizados para fins didáticos (R7/R8).
+  </footer>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+      const printBtn = document.getElementById('printBtn');
+
+      function activateTab(tabName) {
+        document.body.classList.remove('show-all');
+        toggleAllBtn.textContent = 'Expandir todas as abas';
+
+        tabButtons.forEach((btn) => {
+          const isTarget = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('active', isTarget);
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        });
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        const expanded = document.body.classList.toggle('show-all');
+        toggleAllBtn.textContent = expanded ? 'Voltar ao modo de abas' : 'Expandir todas as abas';
+      });
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+
+          const text = targetEl.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              const original = btn.textContent;
+              btn.textContent = 'Copiado!';
+              setTimeout(() => { btn.textContent = original; }, 1600);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
