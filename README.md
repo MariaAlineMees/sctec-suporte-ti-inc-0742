@@ -18,6 +18,7 @@
 | :--- | :--- | :--- |
 | **Artefato Interativo (6 abas + Aba Atendimento)** | GitHub Pages (Online) | [Abrir Artefato Online](https://mariaalinemees.github.io/sctec-suporte-ti-inc-0742/) |
 | **Artefato Local (Código-fonte)** | HTML / CSS / JS | [`index.html`](./index.html) |
+| **Artefato Offline (Espelho em PDF das 6 abas)** | PDF (Leitura Offline) | [`docs/artefato_completo_6_abas_INC-0742.pdf`](./docs/artefato_completo_6_abas_INC-0742.pdf) |
 | **Relatório Técnico Oficial (14 tópicos — Guia v1.1)** | PDF | [`Relatorio_PAI_FinanWeb_v3_2_1_Erro_HTTP_504_Gateway_Timeout_na_e.pdf`](./Relatorio_PAI_FinanWeb_v3_2_1_Erro_HTTP_504_Gateway_Timeout_na_e.pdf) |
 | **Apresentação Narrada (04:52 — Roteiro 6 blocos)** | Vídeo (Google Drive) | [Assistir ao Vídeo Narrado](https://drive.google.com/file/d/1uENlPO2JoITnC9ZjHcHExlTtsJ1AFL59/view) |
 | **Pacote de Evidências Sanitizadas (E1–E3)** | TXT / LOG / SQL | [`evidencias/`](./evidencias/) |
@@ -139,6 +140,8 @@ sctec-suporte-ti-inc-0742/
 ├── README.md                                                              # Documentação completa do projeto (este arquivo)
 ├── index.html                                                             # Artefato interativo do projeto (6 abas + Aba Atendimento)
 ├── Relatorio_PAI_FinanWeb_v3_2_1_Erro_HTTP_504_Gateway_Timeout_na_e.pdf   # Relatório Técnico oficial (14 tópicos — Guia v1.1)
+├── docs/                                                                  # Versão de leitura offline do artefato
+│   └── artefato_completo_6_abas_INC-0742.pdf                              # Espelho em PDF do site interativo (6 abas)
 └── evidencias/                                                            # Evidências sintéticas e sanitizadas (R4 / R8)
     ├── evidencia_01_console_rede.txt                                      # E1 (N1): Console/Rede — HTTP 504 (30.012 ms, req-742a9c)
     ├── evidencia_02_finan_api.log                                         # E2 (N2): Logs finan-api (timeout, contorno 7d e v3.2.2)
